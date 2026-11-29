@@ -57,7 +57,10 @@ $tiposPermitidos = [
     '' => 'Todos os formatos',
     'pdf' => 'PDF',
     'jpg' => 'JPG',
-    'png' => 'PNG'
+    'png' => 'PNG',
+    'rar' => 'RAR',
+    'zip' => 'ZIP',
+    '7z' => '7z'
 ];
 
 if (!array_key_exists($tipo, $tiposPermitidos)) {
@@ -470,12 +473,17 @@ $temFiltros = (
                             'pdf' => 'PDF',
                             'jpg' => 'JPG',
                             'png' => 'PNG',
+                            'rar' => 'RAR',
+                            'zip' => 'ZIP',
+                            '7z' => '7z',
                             default => 'Arquivo'
                         };
 
-                        $icone = in_array($extensao, ['jpg', 'png'], true)
-                            ? 'bi-file-earmark-image'
-                            : 'bi-file-earmark-text';
+                        $icone = match ($extensao) {
+                            'jpg', 'png' => 'bi-file-earmark-image',
+                            'rar', 'zip', '7z' => 'bi-file-earmark-zip',
+                            default => 'bi-file-earmark-text'
+                        };
 
                         $idDocumento = (int) $documento['id_documento'];
                         ?>
@@ -514,6 +522,7 @@ $temFiltros = (
                                 </p>
 
                                 <div class="docs-item-acoes">
+                                    <?php if (!in_array(strtolower(pathinfo($documento['caminho'], PATHINFO_EXTENSION)), ['rar', 'zip', '7z'], true)): ?>
                                     <a
                                         href="visualizar.php?id=<?= $idDocumento ?>"
                                         target="_blank"
@@ -527,6 +536,7 @@ $temFiltros = (
                                         <i class="bi bi-eye" aria-hidden="true"></i>
                                         Visualizar
                                     </a>
+                                    <?php endif; ?>
 
                                     <a
                                         href="download.php?id=<?= $idDocumento ?>"

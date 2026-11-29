@@ -71,7 +71,9 @@ include __DIR__ . '/includes/sidebar.php';
                         </ol>
 
                         <p class="text-muted small">
-                            Formatos aceitos: PDF, JPG e PNG.
+                            Formatos aceitos: PDF, JPG, PNG, RAR, ZIP e 7z.
+                            Arquivos RAR, ZIP e 7z são disponibilizados apenas para download;
+                            confira seu conteúdo antes de publicar.
                             Tamanho máximo: 10 MB.
                             A área verde indica a seleção do arquivo;
                             o envio acontece ao salvar.
@@ -270,7 +272,7 @@ include __DIR__ . '/includes/sidebar.php';
                         <dl class="mb-0">
                             <dt>O arquivo foi recusado.</dt>
                             <dd class="mb-3">
-                                Confira se é PDF, JPG ou PNG, se não está vazio
+                                Confira se é PDF, JPG, PNG, RAR, ZIP ou 7z, se não está vazio
                                 e se possui até 10 MB. Se o problema continuar,
                                 procure o responsável técnico.
                             </dd>

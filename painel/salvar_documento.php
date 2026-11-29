@@ -5,6 +5,7 @@ require_once __DIR__ . '/includes/verifica_login.php';
 validarCsrf();
 
 require_once __DIR__ . '/conexao.php';
+require_once __DIR__ . '/../includes/tipos_documentos.php';
 
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
@@ -86,20 +87,10 @@ try {
     }
 
     // Identifica o formato pelo conteúdo.
-    $finfo = new finfo(FILEINFO_MIME_TYPE);
-    $tipoArquivo = $finfo->file($arquivo['tmp_name']);
+    $formato = identificarTipoDocumento($arquivo['tmp_name']);
 
-    $tiposPermitidos = [
-        'application/pdf' => 'pdf',
-        'image/jpeg' => 'jpg',
-        'image/png' => 'png'
-    ];
-
-    if (
-        !is_string($tipoArquivo)
-        || !isset($tiposPermitidos[$tipoArquivo])
-    ) {
-        retornar('Formato não permitido. Envie PDF, JPG ou PNG.');
+    if ($formato === null) {
+        retornar('Formato não permitido. Envie PDF, JPG, PNG, RAR, ZIP ou 7z.');
     }
 
     // Confirma que a categoria existe.
@@ -136,7 +127,7 @@ try {
     }
 
     // Gera um nome aleatório para o arquivo.
-    $extensao = $tiposPermitidos[$tipoArquivo];
+    $extensao = $formato['extensao'];
 
     do {
         $nomeArquivo = bin2hex(random_bytes(16)) . '.' . $extensao;

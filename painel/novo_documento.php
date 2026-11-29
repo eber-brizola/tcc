@@ -224,13 +224,13 @@ include __DIR__ . '/includes/sidebar.php';
                                     type="file"
                                     name="arquivo"
                                     id="arquivo"
-                                    accept=".pdf,.jpg,.jpeg,.png"
+                                    accept=".pdf,.jpg,.jpeg,.png,.rar,.zip,.7z"
                                     aria-describedby="ajudaArquivo detalhesArquivo"
                                     required
                                 >
 
                                 <small id="ajudaArquivo" class="upload-ajuda">
-                                    PDF, JPG ou PNG, com até 10 MB.
+                                    PDF, JPG, PNG, RAR, ZIP ou 7z, com até 10 MB.
                                     Clique nesta área para selecionar ou trocar o arquivo.
                                 </small>
                             </div>
@@ -267,7 +267,7 @@ include __DIR__ . '/includes/sidebar.php';
     const icone = document.getElementById('iconeArquivo');
 
     const limite = 10 * 1024 * 1024;
-    const extensoesPermitidas = ['pdf', 'jpg', 'jpeg', 'png'];
+    const extensoesPermitidas = ['pdf', 'jpg', 'jpeg', 'png', 'rar', 'zip', '7z'];
 
     function formatarTamanho(bytes) {
         if (bytes < 1024) {
@@ -309,7 +309,7 @@ include __DIR__ . '/includes/sidebar.php';
         let erro = '';
 
         if (!extensoesPermitidas.includes(extensao)) {
-            erro = 'Formato não permitido. Selecione PDF, JPG ou PNG.';
+            erro = 'Formato não permitido. Selecione PDF, JPG, PNG, RAR, ZIP ou 7z.';
         } else if (arquivo.size === 0) {
             erro = 'O arquivo está vazio. Selecione outro arquivo.';
         } else if (arquivo.size > limite) {

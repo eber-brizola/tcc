@@ -40,7 +40,7 @@ if (!$categoria) {
 
 $stmtDocumentos = mysqli_prepare(
     $conexao,
-    'SELECT id_documento, nome, data_upload
+    'SELECT id_documento, nome, caminho, data_upload
      FROM documentos
      WHERE id_categoria = ?
      ORDER BY data_upload DESC, id_documento DESC'
@@ -209,6 +209,7 @@ $escaparCategoria = static function (string $texto): string {
 
                                     <td>
                                         <div class="documento-acoes">
+                                            <?php if (!in_array(strtolower(pathinfo($documento['caminho'], PATHINFO_EXTENSION)), ['rar', 'zip', '7z'], true)): ?>
                                             <a
                                                 href="visualizar.php?id=<?= (int) $documento['id_documento'] ?>"
                                                 target="_blank"
@@ -222,6 +223,7 @@ $escaparCategoria = static function (string $texto): string {
                                                     — abre em nova aba
                                                 </span>
                                             </a>
+                                            <?php endif; ?>
 
                                             <a
                                                 href="download.php?id=<?= (int) $documento['id_documento'] ?>"

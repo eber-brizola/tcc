@@ -303,6 +303,7 @@ $estilos = [
 
                                 <td>
                                     <div class="documento-acoes">
+                                        <?php if (!in_array(strtolower(pathinfo($documento['caminho'], PATHINFO_EXTENSION)), ['rar', 'zip', '7z'], true)): ?>
                                         <a
                                             href="visualizar.php?id=<?= (int) $documento['id_documento'] ?>"
                                             target="_blank"
@@ -319,6 +320,7 @@ $estilos = [
                                                 ) ?> (nova aba)
                                             </span>
                                         </a>
+                                        <?php endif; ?>
 
                                         <a
                                             href="download.php?id=<?= (int) $documento['id_documento'] ?>"

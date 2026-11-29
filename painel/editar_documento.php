@@ -139,12 +139,12 @@ include "includes/sidebar.php";
                             name="arquivo"
                             id="arquivo"
                             class="form-control"
-                            accept=".pdf,.jpg,.jpeg,.png"
+                            accept=".pdf,.jpg,.jpeg,.png,.rar,.zip,.7z"
                         >
 
                         <div class="form-text">
                             Deixe vazio para manter o arquivo atual.
-                            Formatos permitidos: PDF, JPG e PNG. Máximo de 10 MB.
+                            Formatos permitidos: PDF, JPG, PNG, RAR, ZIP e 7z. Máximo de 10 MB.
                         </div>
                     </div>
 

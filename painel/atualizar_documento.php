@@ -4,6 +4,7 @@ require_once __DIR__ . '/includes/verifica_login.php';
 validarCsrf();
 
 require_once __DIR__ . '/conexao.php';
+require_once __DIR__ . '/../includes/tipos_documentos.php';
 
 // Faz os erros do MySQLi gerarem exceções para o catch.
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
@@ -102,20 +103,13 @@ try {
             retornar("O arquivo deve ter conteúdo e no máximo 10 MB.");
         }
 
-        $finfo = new finfo(FILEINFO_MIME_TYPE);
-        $tipo = $finfo->file($arquivo["tmp_name"]);
+        $formato = identificarTipoDocumento($arquivo["tmp_name"]);
 
-        $permitidos = [
-            "application/pdf" => "pdf",
-            "image/jpeg" => "jpg",
-            "image/png" => "png"
-        ];
-
-        if (!isset($permitidos[$tipo])) {
-            retornar("Envie somente PDF, JPG ou PNG.");
+        if ($formato === null) {
+            retornar("Envie somente PDF, JPG, PNG, RAR, ZIP ou 7z.");
         }
 
-        $extensao = $permitidos[$tipo];
+        $extensao = $formato['extensao'];
     }
 
     // Confirma a categoria.

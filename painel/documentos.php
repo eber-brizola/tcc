@@ -121,6 +121,16 @@ include "includes/sidebar.php";
 
                                         <td class="text-end">
 
+                                            <?php if (in_array(strtolower(pathinfo($documento['caminho'], PATHINFO_EXTENSION)), ['rar', 'zip', '7z'], true)): ?>
+                                            <a
+                                                href="../download.php?id=<?= (int) $documento['id_documento'] ?>"
+                                                class="btn btn-sm btn-outline-primary"
+                                                title="Baixar arquivo compactado"
+                                            >
+                                                <i class="bi bi-download" aria-hidden="true"></i>
+                                                Baixar
+                                            </a>
+                                            <?php else: ?>
                                             <a
                                                 href="../visualizar.php?id=<?= $documento["id_documento"] ?>"
                                                 target="_blank"
@@ -130,6 +140,7 @@ include "includes/sidebar.php";
                                                 <i class="bi bi-eye" aria-hidden="true"></i>
                                                 Visualizar
                                             </a>
+                                            <?php endif; ?>
 
                                             <a
                                                 href="editar_documento.php?id=<?= (int) $documento['id_documento'] ?>"

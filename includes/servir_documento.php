@@ -1,5 +1,7 @@
 <?php
 
+require_once __DIR__ . "/tipos_documentos.php";
+
 // O modo é definido pelo arquivo que inclui este código.
 if (
     !isset($modoDocumento) ||
@@ -90,28 +92,24 @@ if (
 
 // Identifica o formato pelo conteúdo do arquivo.
 try {
-    $finfo = new finfo(FILEINFO_MIME_TYPE);
-    $tipoArquivo = $finfo->file($caminhoArquivo);
+    $formato = identificarTipoDocumento($caminhoArquivo);
 
 } catch (Throwable $erro) {
     error_log($erro->getMessage());
     erroDocumento("Não foi possível identificar o arquivo.", 500);
 }
 
-$tiposPermitidos = [
-    "application/pdf" => "pdf",
-    "image/jpeg" => "jpg",
-    "image/png" => "png"
-];
-
-if (
-    !is_string($tipoArquivo) ||
-    !isset($tiposPermitidos[$tipoArquivo])
-) {
+if ($formato === null) {
     erroDocumento("Formato de arquivo não permitido.", 415);
 }
 
-$extensao = $tiposPermitidos[$tipoArquivo];
+$extensao = $formato['extensao'];
+$tipoArquivo = $formato['mime'];
+
+// Compactados são sempre download, inclusive se solicitado por visualizar.php.
+if (in_array($extensao, ['rar', 'zip', '7z'], true)) {
+    $modoDocumento = 'attachment';
+}
 
 // Usa o título do documento como nome amigável.
 $nomeBase = trim($documento["nome"]);
@@ -124,7 +122,7 @@ $nomeBase = str_replace(
 
 // Remove caracteres de controle e extensão já presente.
 $nomeBase = preg_replace('/[\x00-\x1F\x7F]/', "", $nomeBase);
-$nomeBase = preg_replace('/\.(pdf|jpe?g|png)$/i', "", $nomeBase);
+$nomeBase = preg_replace('/\.(pdf|jpe?g|png|rar|zip|7z)$/i', "", $nomeBase);
 $nomeBase = trim($nomeBase, " .");
 
 if ($nomeBase === "") {
